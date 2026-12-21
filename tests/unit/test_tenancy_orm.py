@@ -1,5 +1,5 @@
+# Copyright 2026 Zuhal Karadavut
 # SPDX-License-Identifier: Apache-2.0
-# Copyright (c) 2026 Zuhal Karadavut
 
 """The application-side filter, checked on SQLite (no RLS there, so this layer stands alone)."""
 

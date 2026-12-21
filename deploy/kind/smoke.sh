@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# Copyright 2026 Zuhal Karadavut
+# SPDX-License-Identifier: Apache-2.0
+
 # Deploys the chart on a kind cluster next to throwaway PostgreSQL, Redis and Keycloak,
 # then sends real requests: no token (401), a Keycloak user token (200, metered),
 # another tenant's token (sees nothing). Expects the image tenant-guard-gateway:ci in kind.

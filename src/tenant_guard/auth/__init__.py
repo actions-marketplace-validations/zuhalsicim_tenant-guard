@@ -1,5 +1,5 @@
+# Copyright 2026 Zuhal Karadavut
 # SPDX-License-Identifier: Apache-2.0
-# Copyright (c) 2026 Zuhal Karadavut
 
 from tenant_guard.auth.client_credentials import ClientCredentials, TokenEndpointError
 from tenant_guard.auth.introspection import TokenIntrospector

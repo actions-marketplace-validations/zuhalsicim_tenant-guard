@@ -1,5 +1,5 @@
+# Copyright 2026 Zuhal Karadavut
 # SPDX-License-Identifier: Apache-2.0
-# Copyright (c) 2026 Zuhal Karadavut
 
 """The gateway against a real Keycloak: user tokens, a tenant's service account, and the
 gateway's own client-credentials login towards the upstream. Uses PostgreSQL and Redis

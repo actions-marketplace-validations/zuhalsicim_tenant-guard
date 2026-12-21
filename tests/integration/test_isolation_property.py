@@ -1,5 +1,5 @@
+# Copyright 2026 Zuhal Karadavut
 # SPDX-License-Identifier: Apache-2.0
-# Copyright (c) 2026 Zuhal Karadavut
 
 """Property test: whatever sequence of reads and writes tenants run, nobody sees or changes
 another tenant's rows, even through SQL that ignores the tenant filter entirely.

@@ -1,5 +1,5 @@
+# Copyright 2026 Zuhal Karadavut
 # SPDX-License-Identifier: Apache-2.0
-# Copyright (c) 2026 Zuhal Karadavut
 
 """Validation of OIDC access tokens (signed JWTs) issued by Keycloak or any OIDC provider."""
 
