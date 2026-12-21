@@ -74,9 +74,13 @@ The tests run under coverage.py (`coverage run -m pytest`, with branch coverage)
 
 `.github/workflows/pip-audit.yml` installs the packages the way CI installs them for the tests and checks every installed package, the dependencies of the dependencies included, against the Python advisory database: on pull requests, on pushes to `main` and every Monday, because new advisories appear without any change here. Packages it cannot check are listed as skipped: the project itself, installed in editable mode. Rejected: Dependabot alerts alone, which see only the packages named in the requirement files, and `pypa/gh-action-pip-audit`, a wrapper around the same tool whose last release is from August 2024.
 
-### Signed result files (actions/attest)
+### Signed result files and container provenance (`actions/attest` and `actions/attest-build-provenance`)
 
-The integration job signs the result files it writes (`results/*.json`) with `actions/attest`: a Sigstore signature stored on the repository. It does so on `main` only, where the runs the README cites come from. For a committed copy with the same bytes, `gh attestation verify results/isolation_matrix.json --repo zuhalsicim/tenant-guard` shows the workflow, commit and run that wrote it. Runs before 29 Nov 2026 are not signed. Rejected: SHA-256 sums in the README, which show that a file is unchanged but not where it came from.
+The integration job signs the result files it writes (`results/*.json`) with `actions/attest`: a Sigstore signature stored on the repository. It does so on `main` only, where the runs the README cites come from. For a committed copy with the same bytes, `gh attestation verify results/isolation_matrix.json --repo zuhalsicim/tenant-guard` shows the workflow, commit and run that wrote it. Tagged container releases in `.github/workflows/container.yml` likewise attach SLSA build provenance to the pushed GHCR image digest with `actions/attest-build-provenance`. Runs before 29 Nov 2026 are not signed. Rejected: SHA-256 sums in the README, which show that a file is unchanged but not where it came from.
+
+### SPDX header verification (`scripts/check_spdx.py`)
+
+`python -m scripts.check_spdx` verifies in CI that `NOTICE` is present and every tracked `.py`, `.sql`, and `.sh` file carries the 2-line `Copyright 2026 Zuhal Karadavut` and `SPDX-License-Identifier: Apache-2.0` header at the top. Rejected: third-party license-header bots or heavy REUSE toolchains for a check that takes sixty lines of typed standard-library Python.
 
 ### Actions pinned to commit SHAs
 

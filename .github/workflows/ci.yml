@@ -39,6 +39,10 @@ jobs:
           pylint --disable=all --enable=duplicate-code --fail-on=R0801 --min-similarity-lines=8 --ignore=tests src
       - name: No secret in any commit
         run: pre-commit run --hook-stage manual gitleaks-history --all-files
+      - name: Check SPDX headers and NOTICE
+        run: python -m scripts.check_spdx
+      - name: Run programmatic RLS migration audit example
+        run: python examples/audit_migration.py
       - name: README figures match results/
         run: python -m scripts.results_report --check-readme
       - name: Check license and Markdown metadata consistency

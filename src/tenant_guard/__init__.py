@@ -1,5 +1,5 @@
+# Copyright 2026 Zuhal Karadavut
 # SPDX-License-Identifier: Apache-2.0
-# Copyright (c) 2026 Zuhal Karadavut
 
 """tenant_guard: multi-tenancy and OIDC authentication for FastAPI services."""
 
@@ -33,7 +33,7 @@ from tenant_guard.ratelimit import BucketConfig, RateDecision, TokenBucketLimite
 from tenant_guard.rbac import RolePermissions
 from tenant_guard.tenancy import TenantScoped, system_session, tenant_session, tenant_sessionmaker
 
-__version__ = "1.1.1"
+__version__ = "1.2.0"
 
 __all__ = [
     "AuthenticationError",

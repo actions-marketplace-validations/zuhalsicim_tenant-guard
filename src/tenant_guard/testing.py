@@ -1,5 +1,5 @@
+# Copyright 2026 Zuhal Karadavut
 # SPDX-License-Identifier: Apache-2.0
-# Copyright (c) 2026 Zuhal Karadavut
 
 """An in-process OIDC issuer for tests: RSA keys, a JWKS endpoint, a token endpoint,
 and an introspection endpoint.

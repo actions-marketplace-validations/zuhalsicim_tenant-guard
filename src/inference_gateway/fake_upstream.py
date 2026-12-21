@@ -1,5 +1,5 @@
+# Copyright 2026 Zuhal Karadavut
 # SPDX-License-Identifier: Apache-2.0
-# Copyright (c) 2026 Zuhal Karadavut
 
 """A deterministic stand-in for an OpenAI-compatible inference server (vLLM, TGI, ...).
 
